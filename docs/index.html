@@ -1,0 +1,19 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bounded transit fleet, route, stop, and live telemetry API.">
+  <title>ECO Transport Realtime API</title>
+  <style>body{font:16px/1.6 system-ui,sans-serif;max-width:860px;margin:4rem auto;padding:0 1.25rem;color:#15323a}h1{color:#087e75}code,pre{background:#edf5f3;border-radius:.35rem}code{padding:.12rem .3rem}pre{padding:1rem;overflow:auto}a{color:#087e75}</style>
+</head>
+<body>
+  <main>
+    <h1>ECO Transport Realtime API</h1>
+    <p>A strict TypeScript service for transit fleet, route, stop, and live vehicle telemetry. Bounded cursor pagination and Server-Sent Events keep the sample operational without unbounded memory growth.</p>
+    <h2>Resources</h2>
+    <ul><li><code>/api/fleet</code> — vehicle registry</li><li><code>/api/routes</code> — routes referencing known stops</li><li><code>/api/stops</code> — geographic stops</li><li><code>/api/telemetry</code> — bounded cursor pages and validated samples</li><li><code>/api/telemetry/stream</code> — resumable SSE feed</li></ul>
+    <p>Data is in-memory and capped. See the <a href="../README.md">README</a> and <a href="architecture.md">architecture</a>.</p>
+  </main>
+</body>
+</html>
