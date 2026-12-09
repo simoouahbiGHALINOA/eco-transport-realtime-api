@@ -1,16 +1,21 @@
 {
   "name": "eco-transport-realtime-api",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc --noEmit -p tsconfig.json",
+    "pretest": "npm run build",
     "test": "node --test",
+    "lint": "eslint src",
     "start": "node dist/server.js"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.16.0",
     "typescript": "^5.9.3",
-    "@types/node": "^22.0.0"
+    "typescript-eslint": "^8.75.0"
   }
 }

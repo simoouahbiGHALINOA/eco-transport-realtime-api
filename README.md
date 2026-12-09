@@ -1,48 +1,44 @@
-# eco-transport-realtime-api
+﻿# eco-transport-realtime-api
 
-A typed realtime HTTP API with in-memory persistence, request validation, and health reporting.
+A strict TypeScript HTTP API for transit fleets, routes, stops, and vehicle telemetry. Runtime dependencies are limited to Node.js built-ins.
 
-## Domain
-
-This repository implements a concrete passenger transport design around vehicles and trip records.
-
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
+## Run and verify
 
 ```powershell
 npm ci
+npm run lint
+npm run check
+npm test
+npm run build
 npm start
 ```
 
+The server listens on `127.0.0.1:4173` by default; set `PORT` to change it. All data is in memory and is lost on restart. Collections are capped at 500 fleet vehicles, routes, and stops; telemetry retains the latest 1,000 events. JSON request bodies are limited to 64 KiB.
+
+## API
+
 - `GET /health`
-- `GET /vehicles`
-- `POST /vehicles`
+- `GET /api/fleet` / `POST /api/fleet`
+- `GET /api/routes` / `POST /api/routes`
+- `GET /api/stops` / `POST /api/stops`
+- `GET /api/telemetry?after=0&limit=50` — cursor page; `limit` is 1–100.
+- `POST /api/telemetry` — records a validated position/speed sample.
+- `GET /api/telemetry/stream?after=0` — Server-Sent Events, replaying retained events after the cursor and then streaming new events. `Last-Event-ID` is returned as each SSE event's `id`; pass it back as `after` to resume. At most 50 concurrent streams are served.
 
-Example:
+Create a vehicle:
 
-```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/vehicles
+```json
+{"id":"bus-12","name":"Central bus 12","type":"bus","status":"in_service","capacity":48}
 ```
 
-## Tests
+Record telemetry (vehicle must already exist):
 
-```powershell
-npm ci
-npm test
-npm run check
+```json
+{"vehicleId":"bus-12","latitude":40.71,"longitude":-74.0,"speedKph":21.5,"occupancy":17}
 ```
 
-## Scope
+Coordinates, speed, timestamps, duplicate IDs, and route/stop/vehicle references are validated. `POST /vehicles` remains available as a compatibility alias for fleet creation.
 
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+## Documentation and deployment
+
+See [architecture](docs/architecture.md) and the [project page](docs/index.html). `.github/workflows/pages.yml` publishes `docs/` to GitHub Pages when Actions is enabled; the configured Pages source is `main`/`docs`.
