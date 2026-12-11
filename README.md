@@ -1,44 +1,57 @@
-﻿# eco-transport-realtime-api
+<div align="center">
 
-A strict TypeScript HTTP API for transit fleets, routes, stops, and vehicle telemetry. Runtime dependencies are limited to Node.js built-ins.
+# eco-transport-realtime-api
 
-## Run and verify
+**ECO-SYS | Transport Realtime Api**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-transport-realtime-api/blob/main/LICENSE)
+[![Technology: Node.js](https://img.shields.io/badge/Technology-Node.js-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-transport-realtime-api)
+
+</div>
+
+---
+
+## Overview
+
+**eco-transport-realtime-api** is the ECO-SYS project for real-time application interfaces. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
+
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Node.js**.
 
 ```powershell
 npm ci
-npm run lint
-npm run check
-npm test
 npm run build
-npm start
+npm test
 ```
 
-The server listens on `127.0.0.1:4173` by default; set `PORT` to change it. All data is in memory and is lost on restart. Collections are capped at 500 fleet vehicles, routes, and stops; telemetry retains the latest 1,000 events. JSON request bodies are limited to 64 KiB.
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-## API
+## ECO-SYS integration
 
-- `GET /health`
-- `GET /api/fleet` / `POST /api/fleet`
-- `GET /api/routes` / `POST /api/routes`
-- `GET /api/stops` / `POST /api/stops`
-- `GET /api/telemetry?after=0&limit=50` — cursor page; `limit` is 1–100.
-- `POST /api/telemetry` — records a validated position/speed sample.
-- `GET /api/telemetry/stream?after=0` — Server-Sent Events, replaying retained events after the cursor and then streaming new events. `Last-Event-ID` is returned as each SSE event's `id`; pass it back as `after` to resume. At most 50 concurrent streams are served.
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
 
-Create a vehicle:
+## License
 
-```json
-{"id":"bus-12","name":"Central bus 12","type":"bus","status":"in_service","capacity":48}
-```
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-transport-realtime-api/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
 
-Record telemetry (vehicle must already exist):
+---
 
-```json
-{"vehicleId":"bus-12","latitude":40.71,"longitude":-74.0,"speedKph":21.5,"occupancy":17}
-```
+<div align="center">
 
-Coordinates, speed, timestamps, duplicate IDs, and route/stop/vehicle references are validated. `POST /vehicles` remains available as a compatibility alias for fleet creation.
+[Repository](https://github.com/simoouahbiGHALINOA/eco-transport-realtime-api) | [README](https://github.com/simoouahbiGHALINOA/eco-transport-realtime-api#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-transport-realtime-api/blob/main/LICENSE)
 
-## Documentation and deployment
-
-See [architecture](docs/architecture.md) and the [project page](docs/index.html). `.github/workflows/pages.yml` publishes `docs/` to GitHub Pages when Actions is enabled; the configured Pages source is `main`/`docs`.
+</div>
