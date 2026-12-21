@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MIT
+// ECO-SYS repository-specific MongoDB schema for eco-transport-realtime-api.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// ECO-SYS repository-specific model for eco-transport-realtime-api.
+model EcosysTransportRealtimeApiRealtimeEvent {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  ecosystemProjectId String
+  channelKey          String
+  eventType           String
+  payload             Json
+  publishedAt         DateTime
+  createdAt          DateTime @default(now())
+
+  @@index([ecosystemProjectId, channelKey, publishedAt])
+  @@map("eco_transport_realtime_api_realtimeevents")
+}
